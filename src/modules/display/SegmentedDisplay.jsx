@@ -41,6 +41,10 @@ function Digit({displayDigit}){
 }
 
 function parseDigits(value){
+
+    if(value < 0){ // prevent negative values
+        value = 0;
+    }
     let digits = value.toString().split("");
 
     while (digits.length < 3) {
