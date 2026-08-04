@@ -126,3 +126,29 @@
 .closed:active::before{
     background-color: darkgray;
 }
+
+.flaged{
+    width: 100%;
+    height:100%;
+    z-index: 1;
+    position: absolute;
+}
+
+.flaged::before{
+    content: "";
+    width: 100%;
+    height:100%;
+    z-index: 1;
+    position: absolute;
+    background-color: black;
+    clip-path: polygon(80% 85%, 20% 85%, 20% 70%,35% 70%,35% 63%,52% 63%,52% 50%,57% 50%,57% 63%, 65% 63%,65% 70%, 80% 70%);
+}
+
+.flaged::after{
+    content: "";
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background-color: red;
+    clip-path: polygon(52% 50%,57% 50%, 57% 20%, 30% 35%);
+}
