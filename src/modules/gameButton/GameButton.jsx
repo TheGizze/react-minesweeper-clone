@@ -3,13 +3,13 @@ import './gameButton.css'
 
 
 
-function StateButton(){
+function StateButton({gameState, onButtonClick}){
     return(
-        <div className='button'>
+        <div className='button' onClick={() => {onButtonClick()}}>
             <div className='button-bg'>
             </div>
             <div className='stateIndicator'>
-                <div className="state playing"></div>
+                <div className={`state ${gameState}`}></div>
             </div>
         </div>
     )

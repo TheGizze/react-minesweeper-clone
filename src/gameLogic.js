@@ -91,17 +91,25 @@ export function generateMinefield(rows, columns, mines){
         return field
       }
 
-export function openCell(field, rowIndex, cellIndex){
-    console.log(rowIndex + ' ' + cellIndex)
-    let updatedField = field.map((row, r) => row.map((cell, c) => 
-      r===rowIndex && c === cellIndex ? {...cell, isOpen: true} : cell
-    ))
-      const cellClicked = updatedField[rowIndex][cellIndex];
-      if(cellClicked.hasMine){
-        console.log("game ended")
-      }
-      if(!cellClicked.hasMine && cellClicked.minesNear === 0){
-       updatedField = floodFill(rowIndex, cellIndex, updatedField)        
-      }
-      return updatedField;
+export function openCell(field, rowIndex, cellIndex, gameState, setGameState){
+    if(gameState === "playing"){
+        let updatedField = field.map((row, r) => row.map((cell, c) => 
+        r===rowIndex && c === cellIndex ? {...cell, isOpen: true} : cell
+        ))
+        const cellClicked = updatedField[rowIndex][cellIndex];
+        if(cellClicked.hasMine){
+            setGameState("lost")
+            cellClicked["hit"] = true;
+            return openAllMines(updatedField)
+        }
+        if(!cellClicked.hasMine && cellClicked.minesNear === 0){
+        updatedField = floodFill(rowIndex, cellIndex, updatedField)        
+        }
+        return updatedField;
+    }
+    return field;
   }
+
+function openAllMines(field){
+    return field.map(row => row.map(cell => cell.hasMine?{...cell, isOpen: true}:cell));
+}

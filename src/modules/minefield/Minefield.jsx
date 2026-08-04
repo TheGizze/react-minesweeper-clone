@@ -9,7 +9,7 @@ function Minefield({field, onOpenCell}) {
     {field.map((row, rowIndex) => (
       <div className='field-row' key={rowIndex}>
         {row.map((cell, cellIndex) => (
-          <div className={`row-cell ${cell.isOpen?'open':'closed'}`} key={cellIndex} onClick={() => {if(!cell.isOpen)onOpenCell(rowIndex, cellIndex)}} onContextMenu={(e) => {e.preventDefault()}}>
+          <div className={`row-cell ${cell.isOpen?'open':'closed'}`} style={{backgroundColor: cell.hit? 'red': ''}} key={cellIndex} onClick={() => {if(!cell.isOpen)onOpenCell(rowIndex, cellIndex)}} onContextMenu={(e) => {e.preventDefault()}}>
             {cell.isOpen && cell.hasMine && <span className='minespikes'></span>}
             {cell.isOpen && <p className={`${cell.hasMine?'mine':''}`} style={{ color: cell.color}} >{cell.minesNear>0?cell.minesNear:''}</p>}
             </div>

@@ -12,25 +12,37 @@ const columns = 15
 function App() {
 
   const [score, setScore] = useState(0);
-  const [gameEnded, setGameEnded] = useState(false)
+  const [gameState, setGameState] = useState('playing')
   const [field, setField] = useState(generateMinefield(rows, columns, mines));
 
   useLayoutEffect(() => {
-    const interval = setInterval(() => { 
-      setScore(prevScore => prevScore + 1);
+    const interval = setInterval(() => {
+      if(gameState === "playing"){
+        setScore(prevScore => prevScore + 1);
+      }
+      if(gameState === "lost"){
+
+      }
     }, 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [gameState]);
 
   function handleOpenCell(r, c) {
-      setField(prev => openCell(prev, r, c));
+      setField(prev => openCell(prev, r, c, gameState, setGameState));
+  }
+
+  function resetGame(){
+    console.log("reset")
+    setScore(0);
+    setGameState("playing");
+    setField(generateMinefield(rows, columns, mines));
   }
 
   return(
     <div className='game'>
     <div className="controls">
           <SegmentedDisplay displayValue={mines.toString()} />
-          <GameButton />
+          <GameButton gameState={gameState} onButtonClick={resetGame} />
           <SegmentedDisplay displayValue={score.toString()} />
     </div>
     <div className='fieldwrapper'><Minefield field={field} onOpenCell={handleOpenCell}/></div>
