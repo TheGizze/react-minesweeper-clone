@@ -66,21 +66,28 @@ function updateCellMineCount(field){
     
   }
 
-/*   function openEmptyCells(rowIndex, cellIndex, field){
-    const [startRow, endRow, startCol, endCol] = getSurroundRange(rowIndex, cellIndex)      
-    const zerosDiscovered = [{'r':rowIndex, 'c':cellIndex}]
-    for(let r = startRow; r <= endRow; r++){
-      for(let c = startCol; c <= endCol; c++){
-          if(!field[r][c].hasMine && !field[r][c].isOpen){
-            field[r][c].isOpen = true
-              if(field[r][c].minesNear === 0){
-                zerosDiscovered.push({r, c})
-              }
+ function floodFill(rowIndex, cellIndex, field){
+        const cellsToExplore = [{'r':rowIndex, 'c':cellIndex}]
+      
+        const expandFromZero = (rowIndex, cellIndex) => {
+          const [startRow, endRow, startCol, endCol] = getSurroundRange(rowIndex, cellIndex)      
+          for(let r = startRow; r <= endRow; r++){
+            for(let c = startCol; c <= endCol; c++){
+                if(!field[r][c].hasMine && !field[r][c].isOpen){
+                  field[r][c].isOpen = true
+                    if(field[r][c].minesNear === 0){
+                      cellsToExplore.push({r, c})
+                    }
+                }
+            }
           }
+        }
+        while(cellsToExplore.length > 0){
+          let next = cellsToExplore.pop()
+          expandFromZero(next.r, next.c)
+        }
+        return field
       }
-    }
-    return field
-  } */
 
 function Minefield(props) {
 
@@ -93,28 +100,12 @@ function Minefield(props) {
       r===rowIndex && c === cellIndex ? {...cell, isOpen: true} : cell
     ))
       const cellClicked = updatedField[rowIndex][cellIndex];
-
-      if(!cellClicked.hasMine && cellClicked.minesNear === 0){
-        const cellsToExplore = [{'r':rowIndex, 'c':cellIndex}]
-      
-        const expandFromZero = (rowIndex, cellIndex) => {
-          const [startRow, endRow, startCol, endCol] = getSurroundRange(rowIndex, cellIndex)      
-          for(let r = startRow; r <= endRow; r++){
-            for(let c = startCol; c <= endCol; c++){
-                if(!updatedField[r][c].hasMine && !updatedField[r][c].isOpen){
-                  updatedField[r][c].isOpen = true
-                    if(updatedField[r][c].minesNear === 0){
-                      cellsToExplore.push({r, c})
-                    }
-                }
-            }
-          }
-        }
-        while(cellsToExplore.length > 0){
-          let next = cellsToExplore.pop()
-          expandFromZero(next.r, next.c)
-        }
-        
+      if(cellClicked.hasMine){
+        //add logic for setting game state lost here
+        console.log("you lost");
+      }
+      if(cellClicked.minesNear === 0){
+       updatedField = floodFill(rowIndex, cellIndex, updatedField)        
       }
       setField(updatedField)
   }
