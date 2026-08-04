@@ -21,9 +21,6 @@ function App() {
       if(gameState === "playing"){
         setScore(prevScore => prevScore + 1);
       }
-      if(gameState === "lost"){
-
-      }
     }, 1000);
     return () => clearInterval(interval);
   }, [gameState]);

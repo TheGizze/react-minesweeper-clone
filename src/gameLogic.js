@@ -1,5 +1,6 @@
 let columnCount = null;
 let rowCount = null;
+let mineCount = null;
 
 const countColor = {
     1: 'blue',
@@ -45,6 +46,7 @@ export function generateMinefield(rows, columns, mines){
     
     rowCount = rows;
     columnCount = columns;
+    mineCount = mines;
 
     const emptyCellCount = (rows * columns) - mines
     const mineCells = Array.from({ length: mines }, () => ({
@@ -108,6 +110,9 @@ export function openCell(field, rowIndex, cellIndex, gameState, setGameState){
             if(!cellClicked.hasMine && cellClicked.minesNear === 0){
             updatedField = floodFill(rowIndex, cellIndex, updatedField)        
             }
+            if(gameWon(updatedField) && gameState === "playing"){
+                setGameState("win")
+            }
             return updatedField;
         }
 
@@ -130,4 +135,19 @@ export function flagCell(field, rowIndex, cellIndex, flagsLeft, updateFlags){
         updateFlags(flagsLeft+1)
     }
     return updatedField
+}
+
+function gameWon(field){
+    let closedCells = 0;
+    field.forEach(row => {
+        row.forEach(cell => {
+            if(!cell.isOpen){
+                closedCells++
+            }
+        })
+    });
+    if(closedCells === mineCount){
+        return true;
+    }
+    return false;
 }
