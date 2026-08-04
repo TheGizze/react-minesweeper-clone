@@ -1,0 +1,147 @@
+.button{
+    position: relative;
+}
+.button-bg{
+ display: block;
+ background-color: darkgray;
+ width:50px;
+ height:50px;
+ position: relative;
+}
+.button-bg::before{
+ content: "";
+    position: absolute;
+    width:50px;
+    height:50px;
+    top: 0;
+    left: 0;
+    background-color: white;
+    clip-path: polygon(100% 0%,
+                    0% 0%,
+                    0% 100%
+                );
+}
+.button-bg::after{
+ content: "";
+    position: absolute;
+    width:50px;
+    height:50px;
+    top: 0;
+    left: 0;
+    background-color: lightgray;
+    clip-path: polygon(90% 10%,
+                    10% 10%,
+                    10% 90%,
+                    90% 90%
+                );
+}
+
+.stateIndicator{
+    position: absolute;
+    width: 60%;
+    height: 60%;
+    background-color: yellow;
+    border: 1px solid black;
+    border-radius: 100%;
+    top:15%;
+    left: 20%;
+}
+
+.playing{
+    width:63%;
+    height:45%;
+    border-bottom: 2px solid black;
+    border-left: 1px solid yellow;
+    border-right: 1px solid yellow;
+    border-top: none;
+    border-radius:  70% 70% 70% 70%;
+    position: absolute;
+    left:15%;
+    top: 30%;
+}
+.playing::before{
+    content: "";
+    height:20%;
+    width: 15%;
+    background-color: black;
+    border-radius: 50%;
+    display: block;
+    top:0;
+    left:20%;
+    position: absolute;
+}
+
+.playing::after{
+    content: "";
+    height:20%;
+    width: 15%;
+    background-color: black;
+    border-radius: 50%;
+    display: block;
+    top:0;
+    right:20%;
+    position: absolute;
+}
+
+.lost{
+    width:63%;
+    height:30%;
+    border-bottom: 2px solid black;
+    border-left: 1px solid yellow;
+    border-right: 1px solid yellow;
+    border-top: none;
+    border-radius:  70% 70% 70% 70%;
+    position: absolute;
+    left:13%;
+    top: 60%;
+    transform: rotate(180deg);
+}
+.lost::before{
+    content: "";
+    height:60%;
+    width: 35%;
+background:
+  linear-gradient(
+    45deg,
+    transparent 40%,
+    black 40%,
+    black 60%,
+    transparent 60%
+  ),
+  linear-gradient(
+    -45deg,
+    transparent 40%,
+    black 40%,
+    black 60%,
+    transparent 60%
+  );
+    display: block;
+    top:180%;
+    left:5%;
+    position: absolute;
+}
+
+.lost::after{
+    content: "";
+    height:60%;
+    width: 35%;
+background:
+  linear-gradient(
+    45deg,
+    transparent 40%,
+    black 40%,
+    black 60%,
+    transparent 60%
+  ),
+  linear-gradient(
+    -45deg,
+    transparent 40%,
+    black 40%,
+    black 60%,
+    transparent 60%
+  );
+    display: block;
+    top:180%;
+    right:5%;
+    position: absolute;
+}
