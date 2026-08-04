@@ -116,7 +116,7 @@ export function openCell(field, rowIndex, cellIndex, gameState, setGameState){
   }
 
 function openAllMines(field){
-    return field.map(row => row.map(cell => cell.hasMine?{...cell, isOpen: true}:cell));
+    return field.map(row => row.map(cell => cell.hasMine?{...cell, isOpen: true, isFlaged: false}:cell));
 }
 
 export function flagCell(field, rowIndex, cellIndex){
