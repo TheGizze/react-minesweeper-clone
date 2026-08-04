@@ -119,7 +119,15 @@ function openAllMines(field){
     return field.map(row => row.map(cell => cell.hasMine?{...cell, isOpen: true, isFlaged: false}:cell));
 }
 
-export function flagCell(field, rowIndex, cellIndex){
-    return field.map((row, r)=> row.map((cell, c) =>
+export function flagCell(field, rowIndex, cellIndex, flagsLeft, updateFlags){
+    const updatedField = field.map((row, r)=> row.map((cell, c) =>
         r === rowIndex && c === cellIndex && !cell.isOpen ?{...cell, isFlaged: !cell.isFlaged}:cell));
+    const cellClicked = updatedField[rowIndex][cellIndex]
+    if(cellClicked.isFlaged){
+        updateFlags(flagsLeft-1)
+    }
+    if(!cellClicked.isFlaged && !cellClicked.isOpen){
+        updateFlags(flagsLeft+1)
+    }
+    return updatedField
 }
