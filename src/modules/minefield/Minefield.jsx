@@ -95,7 +95,7 @@ function Minefield(props) {
       const cellClicked = updatedField[rowIndex][cellIndex];
 
       if(!cellClicked.hasMine && cellClicked.minesNear === 0){
-        const zerosDiscovered = [{'r':rowIndex, 'c':cellIndex}]
+        const cellsToExplore = [{'r':rowIndex, 'c':cellIndex}]
       
         const openEmptyCells = (rowIndex, cellIndex) => {
           const [startRow, endRow, startCol, endCol] = getSurroundRange(rowIndex, cellIndex)      
@@ -104,14 +104,14 @@ function Minefield(props) {
                 if(!updatedField[r][c].hasMine && !updatedField[r][c].isOpen){
                   updatedField[r][c].isOpen = true
                     if(updatedField[r][c].minesNear === 0){
-                      zerosDiscovered.push({r, c})
+                      cellsToExplore.push({r, c})
                     }
                 }
             }
           }
         }
-        while(zerosDiscovered.length > 0){
-          let next = zerosDiscovered.pop()
+        while(cellsToExplore.length > 0){
+          let next = cellsToExplore.pop()
           openEmptyCells(next.r, next.c)
         }
         
