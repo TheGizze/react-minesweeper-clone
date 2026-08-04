@@ -37,12 +37,7 @@
                     90% 90%
                 );
 }
-.button-bg:active::before{
-    background-color: darkgray;
-}
-.button-bg:active{
-    background-color: white;
-}
+
 .stateIndicator{
     position: absolute;
     width: 60%;
@@ -50,15 +45,24 @@
     background-color: yellow;
     border: 1px solid black;
     border-radius: 100%;
-    top:15%;
+    top:20%;
     left: 20%;
 
-    pointer-events: none;
 }
 
-.stateIndicator:active{
-    width: 20% !important;
-    height: 20% !important;
+.button:active .button-bg::before {
+    background-color: darkgray;
+}
+
+.button:active .button-bg {
+    background-color: white;
+}
+
+.button:active .stateIndicator {
+    width: 50%;
+    height: 50%;
+    top: 25%;
+    left: 25%;
 }
 
 .playing{
@@ -98,7 +102,7 @@
 }
 
 .lost{
-    width:63%;
+    width:50%;
     height:30%;
     border-bottom: 2px solid black;
     border-left: 1px solid yellow;
@@ -106,14 +110,14 @@
     border-top: none;
     border-radius:  70% 70% 70% 70%;
     position: absolute;
-    left:13%;
-    top: 60%;
+    left: 22.5%;
+    top: 65%;
     transform: rotate(180deg);
 }
 .lost::before{
     content: "";
     height:60%;
-    width: 35%;
+    width: 30%;
 background:
   linear-gradient(
     45deg,
@@ -131,14 +135,13 @@ background:
   );
     display: block;
     top:180%;
-    left:5%;
     position: absolute;
 }
 
 .lost::after{
     content: "";
     height:60%;
-    width: 35%;
+    width: 30%;
 background:
   linear-gradient(
     45deg,
@@ -156,7 +159,7 @@ background:
   );
     display: block;
     top:180%;
-    right:5%;
+    right:0;
     position: absolute;
 }
 
