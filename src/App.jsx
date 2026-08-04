@@ -14,6 +14,7 @@ function App() {
   const [score, setScore] = useState(0);
   const [gameState, setGameState] = useState('playing')
   const [field, setField] = useState(generateMinefield(rows, columns, mines));
+  const [flagsLeft, setFlagsLeft] = useState(mines)
 
   useLayoutEffect(() => {
     const interval = setInterval(() => {
@@ -32,20 +33,23 @@ function App() {
   }
   
   function handleFlagging(r, c){
-      setField(prev => flagCell(prev, r, c));
+      if(gameState !== "lost"){
+        setField(prev => flagCell(prev, r, c, flagsLeft, setFlagsLeft));
+      }
   }
 
   function resetGame(){
     console.log("reset")
     setScore(0);
     setGameState("playing");
+    setFlagsLeft(mines)
     setField(generateMinefield(rows, columns, mines));
   }
 
   return(
     <div className='game'>
     <div className="controls">
-          <SegmentedDisplay displayValue={mines.toString()} />
+          <SegmentedDisplay displayValue={flagsLeft.toString()} />
           <GameButton gameState={gameState} onButtonClick={resetGame} />
           <SegmentedDisplay displayValue={score.toString()} />
     </div>
