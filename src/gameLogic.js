@@ -1,6 +1,7 @@
 let columnCount = null;
 let rowCount = null;
 let mineCount = null;
+let safeCellsLeft = null;
 
 const countColor = {
     1: 'blue',
@@ -28,8 +29,9 @@ function updateCellMineCount(field){
       return minesNear;
     }
 
-   return field.map((row, rowIndex) => row.map((cell, cellIndex) => 
-    !cell.hasMine ? {...cell, minesNear: getMinesNearCount(rowIndex, cellIndex), color: countColor[getMinesNearCount(rowIndex, cellIndex)]} : cell
+   return field.map((row, rowIndex) => row.map((cell, cellIndex) => {
+    const minesNear = getMinesNearCount(rowIndex, cellIndex);
+    return !cell.hasMine ? {...cell, minesNear, color: countColor[minesNear]} : cell}
     ));
 }
   
@@ -43,10 +45,10 @@ function updateCellMineCount(field){
   }
 
 export function generateMinefield(rows, columns, mines){
-    
     rowCount = rows;
     columnCount = columns;
     mineCount = mines;
+    safeCellsLeft = (rows * columns) - mines
 
     const emptyCellCount = (rows * columns) - mines
     const mineCells = Array.from({ length: mines }, () => ({
@@ -81,6 +83,7 @@ export function generateMinefield(rows, columns, mines){
             for(let c = startCol; c <= endCol; c++){
                 if(!field[r][c].hasMine && !field[r][c].isOpen && !field[r][c].isFlaged){
                   field[r][c].isOpen = true
+                    safeCellsLeft -= 1;
                     if(field[r][c].minesNear === 0){
                       cellsToExplore.push({r, c})
                     }
@@ -95,59 +98,49 @@ export function generateMinefield(rows, columns, mines){
         return field
       }
 
-export function openCell(field, rowIndex, cellIndex, gameState, setGameState){
-    if(gameState === "playing"){
+export function openCell(field, rowIndex, cellIndex){
         let updatedField = field.map((row, r) => row.map((cell, c) => 
         r===rowIndex && c === cellIndex && !cell.isFlaged? {...cell, isOpen: true} : cell
         ))
+
         const cellClicked = updatedField[rowIndex][cellIndex];
-        if (!cellClicked.isFlaged){
-            if(cellClicked.hasMine){
-                setGameState("lost")
-                cellClicked["hit"] = true;
-                return openAllMines(updatedField)
-            }
-            if(!cellClicked.hasMine && cellClicked.minesNear === 0){
+        if(!cellClicked.isFlaged){
+            if(!cellClicked.hasMine && cellClicked.minesNear === 0 ){
             updatedField = floodFill(rowIndex, cellIndex, updatedField)        
             }
-            if(gameWon(updatedField) && gameState === "playing"){
-                setGameState("win")
+
+            if(cellClicked.hasMine){
+                cellClicked["hit"] = true;
+                return {"field": updatedField, "status": "lost"}
             }
-            return updatedField;
+
+            safeCellsLeft -= 1;
+
+            if(safeCellsLeft === 0){
+                updatedField = flagRemaingMines(updatedField);
+                return {"field": updatedField, "status": "win"}
+            }
         }
 
-    }
-    return field;
+            return {"field": updatedField, "status": "playing"};
   }
 
-function openAllMines(field){
+export function openAllMines(field){
     return field.map(row => row.map(cell => cell.hasMine?{...cell, isOpen: true, isFlaged: false}:cell));
 }
 
-export function flagCell(field, rowIndex, cellIndex, flagsLeft, updateFlags){
+export function flagCell(field, rowIndex, cellIndex){
     const updatedField = field.map((row, r)=> row.map((cell, c) =>
         r === rowIndex && c === cellIndex && !cell.isOpen ?{...cell, isFlaged: !cell.isFlaged}:cell));
     const cellClicked = updatedField[rowIndex][cellIndex]
     if(cellClicked.isFlaged){
-        updateFlags(flagsLeft-1)
+        return {"field": updatedField, "isFlagged": true}
     }
     if(!cellClicked.isFlaged && !cellClicked.isOpen){
-        updateFlags(flagsLeft+1)
+         return {"field": updatedField, "isFlagged": false}
     }
-    return updatedField
 }
 
-function gameWon(field){
-    let closedCells = 0;
-    field.forEach(row => {
-        row.forEach(cell => {
-            if(!cell.isOpen){
-                closedCells++
-            }
-        })
-    });
-    if(closedCells === mineCount){
-        return true;
-    }
-    return false;
+export function flagRemaingMines(field){
+    return field.map(row => row.map(cell => cell.hasMine?{...cell, isFlaged: true}:cell));
 }

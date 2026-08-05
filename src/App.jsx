@@ -1,19 +1,19 @@
-import { useState, useLayoutEffect } from 'react'
+import { useState, useEffect, useLayoutEffect } from 'react'
 import './App.css'
 import Minefield from './modules/minefield/Minefield.jsx'
 import SegmentedDisplay from './modules/display/SegmentedDisplay.jsx'
 import GameButton from './modules/gameButton/GameButton.jsx'
-import { generateMinefield, openCell, flagCell} from './gameLogic.js'
+import { generateMinefield, openCell, flagCell, openAllMines, flagRemaingMines} from './gameLogic.js'
 
-const mines = 30
+const mines = 10
 const rows = 15
 const columns = 15
-
+const newfield = generateMinefield(rows, columns, mines)
 function App() {
 
   const [score, setScore] = useState(0);
   const [gameState, setGameState] = useState('playing')
-  const [field, setField] = useState(generateMinefield(rows, columns, mines));
+  const [field, setField] = useState(newfield);
   const [flagsLeft, setFlagsLeft] = useState(mines)
 
   useLayoutEffect(() => {
@@ -25,13 +25,35 @@ function App() {
     return () => clearInterval(interval);
   }, [gameState]);
 
+  useEffect(() => {
+    if(gameState === "lost"){
+      setField(openAllMines(field))
+    }
+    if(gameState === "won"){
+      setField(flagRemaingMines(field))
+    }
+  }, [gameState]);
+
   function handleOpenCell(r, c) {
-      setField(prev => openCell(prev, r, c, gameState, setGameState));
+      if(gameState === "playing"){
+        const result = openCell(field, r, c)
+        setField(result.field);
+        if(result.status !== gameState){
+          setGameState(result.status)
+        }
+      }
   }
   
   function handleFlagging(r, c){
-      if(gameState !== "lost"){
-        setField(prev => flagCell(prev, r, c, flagsLeft, setFlagsLeft));
+      if(gameState === "playing"){
+        const result = flagCell(field,r,c)
+        setField(result.field);
+        if(result.isFlagged){
+          setFlagsLeft(flagsLeft - 1)
+        }
+        if(!result.isFlagged){
+          setFlagsLeft(flagsLeft + 1)
+        }
       }
   }
 
