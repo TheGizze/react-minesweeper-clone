@@ -133,12 +133,13 @@ export function flagCell(field, rowIndex, cellIndex){
     const updatedField = field.map((row, r)=> row.map((cell, c) =>
         r === rowIndex && c === cellIndex && !cell.isOpen ?{...cell, isFlaged: !cell.isFlaged}:cell));
     const cellClicked = updatedField[rowIndex][cellIndex]
-    if(cellClicked.isFlaged){
+    if(cellClicked.isFlaged && !cellClicked.isOpen){
         return {"field": updatedField, "isFlagged": true}
     }
     if(!cellClicked.isFlaged && !cellClicked.isOpen){
          return {"field": updatedField, "isFlagged": false}
     }
+    return {"field": updatedField, "isFlagged": null}
 }
 
 export function flagRemaingMines(field){
