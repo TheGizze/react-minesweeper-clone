@@ -120,11 +120,11 @@
                 );
 }
 
-.closed:active{
+.game:has(.playing) .closed:active{
  background-color: white ;
 }
 
-.closed:active::before{
+.game:has(.playing) .closed:active::before{
     background-color: darkgray;
 }
 
