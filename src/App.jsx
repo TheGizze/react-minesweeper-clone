@@ -5,7 +5,7 @@ import SegmentedDisplay from './modules/display/SegmentedDisplay.jsx'
 import GameButton from './modules/gameButton/GameButton.jsx'
 import { generateMinefield, openCell, flagCell, openAllMines, flagRemaingMines} from './gameLogic.js'
 
-const mines = 40
+const mines = 2
 const rows = 16
 const columns = 16
 const newfield = generateMinefield(rows, columns, mines)
@@ -15,6 +15,7 @@ function App() {
   const [gameState, setGameState] = useState('playing')
   const [field, setField] = useState(newfield);
   const [flagsLeft, setFlagsLeft] = useState(mines)
+
 
   useLayoutEffect(() => {
     const interval = setInterval(() => {

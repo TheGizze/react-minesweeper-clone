@@ -66,7 +66,7 @@
     left: 25%;
 }
 
-.playing{
+/* .playing{
     width:63%;
     height:45%;
     border-bottom: 2px solid black;
@@ -77,72 +77,8 @@
     position: absolute;
     left:15%;
     top: 30%;
-}
+} */
 
-
-
-
-.lost{
-    width:50%;
-    height:30%;
-    border-bottom: 2px solid black;
-    border-left: 1px solid yellow;
-    border-right: 1px solid yellow;
-    border-top: none;
-    border-radius:  70% 70% 70% 70%;
-    position: absolute;
-    left: 22.5%;
-    top: 65%;
-    transform: rotate(180deg);
-}
-.lost::before{
-    content: "";
-    height:60%;
-    width: 30%;
-background:
-  linear-gradient(
-    45deg,
-    transparent 40%,
-    black 40%,
-    black 60%,
-    transparent 60%
-  ),
-  linear-gradient(
-    -45deg,
-    transparent 40%,
-    black 40%,
-    black 60%,
-    transparent 60%
-  );
-    display: block;
-    top:180%;
-    position: absolute;
-}
-
-.lost::after{
-    content: "";
-    height:60%;
-    width: 30%;
-background:
-  linear-gradient(
-    45deg,
-    transparent 40%,
-    black 40%,
-    black 60%,
-    transparent 60%
-  ),
-  linear-gradient(
-    -45deg,
-    transparent 40%,
-    black 40%,
-    black 60%,
-    transparent 60%
-  );
-    display: block;
-    top:180%;
-    right:0;
-    position: absolute;
-}
 
 .state{
     pointer-events: none;
@@ -208,19 +144,72 @@ background:
     left: 18%;
 }
 
-.game:has(.closed:active) .state{
-    display: none;
+.game:has(.closed:active):has(.playing) .mouth{
+    position: absolute;
+    width:15%;
+    height: 15%;
+    border-radius: 50%;
+    border: 0.13rem solid black;
+    margin: 60% 37%;
 }
 
-.game:has(.closed:active) .eyes{
-    display: initial;
-}
-.game:has(.closed:active) .mouth{
-    display: initial;
+.game:has(.lost) .eyes::after{
+    content: "";
+    height:30%;
+    width: 30%;
+background:
+  linear-gradient(
+    45deg,
+    transparent 50%,
+    black 40%,
+    black 60%,
+    transparent 38%
+  ),
+  linear-gradient(
+    -45deg,
+    transparent 50%,
+    black 40%,
+    black 60%,
+    transparent 38%
+  );
+    display: block;
+    top:20%;
+    right:15%;
+    position: absolute;
+    border-radius: none;
+
 }
 
-.game:has(.lost) .eyes{
-    display: none;
+.game:has(.lost) .eyes::before{
+    content: "";
+    height:30%;
+    width: 30%;
+    background:
+  linear-gradient(
+    45deg,
+    transparent 50%,
+    black 40%,
+    black 60%,
+    transparent 38%
+  ),
+  linear-gradient(
+    -45deg,
+    transparent 50%,
+    black 40%,
+    black 60%,
+    transparent 38%
+  );
+    display: block;
+    top:20%;
+    left:15%;
+    position: absolute;
+    border-radius: none;
+}
+.game:has(.lost) .mouth{
+    transform: rotate(180deg);
+    margin:65% auto;
+    height: 30%;
+    width: 60%;
 }
 
 .eyes{
@@ -232,31 +221,31 @@ background:
 
 .eyes::before{
     content: "";
-    width: 8%;
-    height: 8%;
+    width: 15%;
+    height: 15%;
     position: absolute;
     background-color: black;
     top:30%;
-    left: 30%;
+    left: 25%;
     border-radius: 50%;
 }
 .eyes::after{
     content: "";
-    width: 8%;
-    height: 8%;
+    width: 15%;
+    height: 15%;
     position: absolute;
     background-color: black;
     border-radius: 50%;
     top:30%;
-    right:30%;
+    right:25%;
 }
 
 .mouth{
-    display: none;
-    position: absolute;
-    width:20%;
-    height: 20%;
-    border-radius: 50%;
-    border: 0.15rem solid black;
-    margin: 55% 36%;
+    width:55%;
+    height: 40%;
+    border-radius: 70% 70% 70% 70%;
+    border-bottom: 0.15rem solid black;
+    border-left: 0.1rem solid yellow;
+    border-right: 0.1rem solid yellow;
+    margin: 40% auto;
 }
