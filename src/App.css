@@ -31,7 +31,7 @@
   justify-content: space-between;
   position: relative;
   background-color: white;
-  padding: 2.8rem;
+  padding: 2rem;
   z-index: 1;
   left: 0;
   top: 0;
@@ -60,7 +60,7 @@
 }
 
 .fieldwrapper{
-  margin-top: 3rem;
+  margin: 3rem auto 0;
   padding: 0.3rem;
   position: relative;
   width: fit-content;

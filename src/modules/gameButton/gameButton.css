@@ -1,7 +1,8 @@
 .button{
     position: relative;
-    width: 6rem;
-    height: 6rem;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: 0 2rem 0 3rem;
 }
 .button-bg{
  display: block;

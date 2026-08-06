@@ -5,9 +5,9 @@ import SegmentedDisplay from './modules/display/SegmentedDisplay.jsx'
 import GameButton from './modules/gameButton/GameButton.jsx'
 import { generateMinefield, openCell, flagCell, openAllMines, flagRemaingMines} from './gameLogic.js'
 
-const mines = 10
-const rows = 9
-const columns = 9
+const mines = 40
+const rows = 16
+const columns = 16
 const newfield = generateMinefield(rows, columns, mines)
 function App() {
 
