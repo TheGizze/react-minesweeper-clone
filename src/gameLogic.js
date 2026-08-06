@@ -125,6 +125,24 @@ export function openCell(field, rowIndex, cellIndex){
             return {"field": updatedField, "status": "playing"};
   }
 
+export function leftClick(field, r, c){
+    const cellClicked = field[r][c]
+    if(!cellClicked.isOpen && !cellClicked.isFlaged){
+        return openCell(field, r, c)
+    }
+    if(cellClicked.isOpen && cellClicked.mineCount !== 0){
+        console.log("check chording")
+    }
+}
+
+export function rightClick(field, r, c){
+    const cellClicked = field[r][c]
+    if(!cellClicked.isOpen){
+        return flagCell(field, r, c)
+    }
+    retu
+}
+
 export function openAllMines(field){
     return field.map(row => row.map(cell => cell.hasMine?{...cell, isOpen: true, isFlaged: false}:cell));
 }

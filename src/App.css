@@ -1,7 +1,7 @@
 .game{
   width: fit-content;
   background-color: darkgray;
-  padding: 3rem;
+  padding: 2rem;
   position: relative;
   margin: 10px auto;
 }
@@ -45,7 +45,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  clip-path: polygon(90% 0%, 100% 0%, 80% 50%, 20% 50%, 0% 100%, 0% 0%);
+  clip-path: polygon(100% 0%, 85% 50%, 20% 50%, 0% 100%, 0% 0%);
   z-index: -1;
 }
 .controls::after{
@@ -60,7 +60,7 @@
 }
 
 .fieldwrapper{
-  margin-top: 1rem;
+  margin-top: 3rem;
   padding: 0.3rem;
   position: relative;
   width: fit-content;

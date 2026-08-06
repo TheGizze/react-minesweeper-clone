@@ -10,6 +10,8 @@ function StateButton({gameState, onButtonClick}){
             </div>
             <div className='stateIndicator'>
                 <div className={`state ${gameState}`}></div>
+                <div className='eyes'></div>
+                <div className='mouth'></div>
             </div>
         </div>
     )
