@@ -5,14 +5,14 @@ import SegmentedDisplay from './modules/display/SegmentedDisplay.jsx'
 import GameButton from './modules/gameButton/GameButton.jsx'
 import { generateMinefield, openCell, flagCell, openAllMines, flagRemaingMines} from './gameLogic.js'
 
-const mines = 2
+const mines = 40
 const rows = 16
 const columns = 16
 const newfield = generateMinefield(rows, columns, mines)
 function App() {
 
   const [score, setScore] = useState(0);
-  const [gameState, setGameState] = useState('playing')
+  const [gameState, setGameState] = useState('paused')
   const [field, setField] = useState(newfield);
   const [flagsLeft, setFlagsLeft] = useState(mines)
 
@@ -36,7 +36,7 @@ function App() {
   }, [gameState]);
 
   function handleOpenCell(r, c) {
-      if(gameState === "playing"){
+      if(gameState === "playing" || gameState === "paused"){
         const result = openCell(field, r, c)
         setField(result.field);
         if(result.status !== gameState){
@@ -61,9 +61,8 @@ function App() {
   }
 
   function resetGame(){
-    console.log("reset")
     setScore(0);
-    setGameState("playing");
+    setGameState("paused");
     setFlagsLeft(mines)
     setField(generateMinefield(rows, columns, mines));
   }
