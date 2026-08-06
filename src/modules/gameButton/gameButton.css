@@ -79,6 +79,23 @@
     border-radius: 50%;
     border: 0.13rem solid black;
     margin: 60% 37%;
+    background-color: rgb(145, 145, 6);
+}
+
+.game:has(.closed:active):has(.playing) .eyes::before{
+    width:5%;
+    height:5%;
+    border: 0.14rem solid black !important;
+    background-color: rgb(145, 145, 6) !important;
+    left:25%;
+
+}
+.game:has(.closed:active):has(.playing) .eyes::after{
+    width:5%;
+    height:5%;
+    border: 0.14rem solid black !important;
+    background-color: rgb(145, 145, 6) !important;
+    right:25%;
 }
 
 .game:has(.lost) .eyes::after{
