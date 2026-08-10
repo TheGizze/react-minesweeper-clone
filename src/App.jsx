@@ -15,8 +15,6 @@ function App() {
   const [gameState, setGameState] = useState('paused')
   const [field, setField] = useState(newfield);
   const [flagsLeft, setFlagsLeft] = useState(mines)
-  const [mouseButtons, setMouseButtons] = useState(0);
-  const [cellClicked, setCellClicked] = useState({"row": null, "column": null });
 
 
   useLayoutEffect(() => {
