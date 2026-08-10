@@ -98,34 +98,17 @@ export function generateMinefield(rows, columns, mines){
         return field
       }
 
-export function openCell(field, rowIndex, cellIndex){
-        let updatedField = field.map((row, r) => row.map((cell, c) => 
-        r===rowIndex && c === cellIndex && !cell.isFlaged? {...cell, isOpen: true} : cell
-        ))
-
-        const cellClicked = updatedField[rowIndex][cellIndex];
-        if(!cellClicked.isFlaged){
-            if(!cellClicked.hasMine && cellClicked.minesNear === 0 ){
-            updatedField = floodFill(rowIndex, cellIndex, updatedField)        
-            }
-
-            if(cellClicked.hasMine){
-                cellClicked["hit"] = true;
-                return {"field": updatedField, "status": "lost"}
-            }
-
-            safeCellsLeft -= 1;
-
-            if(safeCellsLeft === 0){
-                updatedField = flagRemaingMines(updatedField);
-                return {"field": updatedField, "status": "win"}
-            }
-        }
-
-            return {"field": updatedField, "status": "playing"};
+export function openCell(cell){
+      cell.isOpen = true;
+      if (!cell.hasMine){
+        safeCellsLeft--;
+      }
+      if (cell.hasMine){
+        cell.hit = true;
+      }
   }
 
-export function leftClick(field, r, c){
+/* export function leftClick(field, r, c){
     const cellClicked = field[r][c]
     if(!cellClicked.isOpen && !cellClicked.isFlaged){
         return openCell(field, r, c)
@@ -135,12 +118,68 @@ export function leftClick(field, r, c){
     }
 }
 
-export function rightClick(field, r, c){
-    const cellClicked = field[r][c]
-    if(!cellClicked.isOpen){
-        return flagCell(field, r, c)
+ */
+
+
+export function leftClick(field, rowIndex, cellIndex){
+        let updatedField = field.map(r => r.map(c => ({...c})))
+        let cellClicked = updatedField[rowIndex][cellIndex];
+        if(!cellClicked.isFlaged && !cellClicked.isOpen){
+          openCell(cellClicked)
+          if(!cellClicked.hasMine && cellClicked.minesNear === 0 ){
+            updatedField = floodFill(rowIndex, cellIndex, updatedField)        
+            }
+          if(cellClicked.hit){
+            return {"field": updatedField, "status": "lost"}
+          }
+          if(safeCellsLeft === 0){
+            return {"field": updatedField, "status": "win"}
+            }
+          return {"field": updatedField, "status": "playing"}
+        }            
+  }
+
+
+export function chording(field,r,c){
+      let updatedField = field.map(r => r.map(c => ({...c})))
+      let cellClicked = updatedField[r][c]
+      const [startRow, endRow, startCol, endCol] = getSurroundRange(r,c)
+      let flagCount = 0
+      let mineHit = false;
+      for(let r = startRow; r <= endRow; r++){
+        for(let c = startCol; c <= endCol; c++){
+            if(updatedField[r][c].isFlaged){
+               flagCount++;
+            }
+          }
+      }
+        
+      if(flagCount === cellClicked.minesNear){
+           for(let r = startRow; r <= endRow; r++){
+              for(let c = startCol; c <= endCol; c++){
+                    console.log(updatedField[r][c].minesNear)
+                  if(!updatedField[r][c].isFlaged && !updatedField[r][c].isOpen){
+                    openCell(updatedField[r][c])
+                    if(updatedField[r][c].hasMine){
+                      mineHit = true;
+                    }
+                  }
+                  if(updatedField[r][c].minesNear == 0){
+                    updatedField = floodFill(r,c,updatedField)
+                  }
+              }
+            }
+      }
+
+    if(mineHit){
+      return {"field": updatedField, "status": "lost"}
     }
-    retu
+    if(safeCellsLeft == 0){
+      return {"field": updatedField, "status": "win"}
+    }
+
+    return {"field": updatedField, "status": "playing"}
+
 }
 
 export function openAllMines(field){
