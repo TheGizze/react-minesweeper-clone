@@ -3,7 +3,7 @@ import './App.css'
 import Minefield from './modules/minefield/Minefield.jsx'
 import SegmentedDisplay from './modules/display/SegmentedDisplay.jsx'
 import GameButton from './modules/gameButton/GameButton.jsx'
-import { generateMinefield, openCell, flagCell, openAllMines, flagRemaingMines, chording, leftClick} from './gameLogic.js'
+import { generateMinefield, openCell, toggleFlag, openAllMines, flagRemaingMines, chording, leftClick} from './gameLogic.js'
 
 const mines = 45
 const rows = 16
@@ -57,7 +57,7 @@ function App() {
 
   function handleFlagging(r, c){
       if(gameState === "playing" || gameState === "paused"){
-        const result = flagCell(field,r,c)
+        const result = toggleFlag(field,r,c)
         setField(result.field);
         if(result.isFlagged !== null){
           if(result.isFlagged){
