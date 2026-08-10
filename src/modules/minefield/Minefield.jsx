@@ -11,7 +11,7 @@ function Minefield({field, onLeftClick, onRightClick, onChording}) {
         {row.map((cell, cellIndex) => (
           <div className={`row-cell ${cell.isOpen?'open':'closed'}`} style={{backgroundColor: cell.hit? 'red': ''}} key={cellIndex} onClick={() => {if(!cell.isOpen)onLeftClick(rowIndex, cellIndex)}} onDoubleClick={() => {onChording(rowIndex, cellIndex)}} onContextMenu={(e) => {e.preventDefault(); onRightClick(rowIndex, cellIndex);}}>
             {cell.isOpen && cell.hasMine && <span className='minespikes'></span>}
-            {cell.isOpen && <p className={`${cell.hasMine?'mine':''}`} style={{ color: cell.color}} >{cell.minesNear>0?cell.minesNear:''}</p>}
+            {cell.isOpen && <p className={`${cell.hasMine?'mine':''}`} style={{ color: cell.color, cursor: cell.minesNear>0?'pointer':''}} >{cell.minesNear>0?cell.minesNear:''}</p>}
             {cell.isFlaged && <div className='flaged'></div>}
             </div>
         ))}

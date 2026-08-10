@@ -91,6 +91,7 @@
 }
 .closed{
  background-color: darkgray;
+cursor: pointer;
 }
 .closed::before{
  content: "";
