@@ -5,7 +5,7 @@ import SegmentedDisplay from './modules/display/SegmentedDisplay.jsx'
 import GameButton from './modules/gameButton/GameButton.jsx'
 import { generateMinefield, openCell, flagCell, openAllMines, flagRemaingMines, chording, leftClick} from './gameLogic.js'
 
-const mines = 10
+const mines = 45
 const rows = 16
 const columns = 16
 const newfield = generateMinefield(rows, columns, mines)
@@ -51,7 +51,6 @@ function App() {
   function handleChording(r, c){
     if(gameState === "playing" || gameState === "paused"){
       const result = chording(field, r, c)
-      console.log(result)
       setField(result.field)
       setGameState(result.status)
     }

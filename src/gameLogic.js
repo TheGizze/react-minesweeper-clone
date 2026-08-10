@@ -82,8 +82,7 @@ export function generateMinefield(rows, columns, mines){
           for(let r = startRow; r <= endRow; r++){
             for(let c = startCol; c <= endCol; c++){
                 if(!field[r][c].hasMine && !field[r][c].isOpen && !field[r][c].isFlaged){
-                  field[r][c].isOpen = true
-                    safeCellsLeft -= 1;
+                  openCell(field[r][c])
                     if(field[r][c].minesNear === 0){
                       cellsToExplore.push({r, c})
                     }
@@ -107,19 +106,6 @@ export function openCell(cell){
         cell.hit = true;
       }
   }
-
-/* export function leftClick(field, r, c){
-    const cellClicked = field[r][c]
-    if(!cellClicked.isOpen && !cellClicked.isFlaged){
-        return openCell(field, r, c)
-    }
-    if(cellClicked.isOpen && cellClicked.mineCount !== 0){
-        console.log("check chording")
-    }
-}
-
- */
-
 
 export function leftClick(field, rowIndex, cellIndex){
         let updatedField = field.map(r => r.map(c => ({...c})))
@@ -157,7 +143,6 @@ export function chording(field,r,c){
       if(flagCount === cellClicked.minesNear){
            for(let r = startRow; r <= endRow; r++){
               for(let c = startCol; c <= endCol; c++){
-                    console.log(updatedField[r][c].minesNear)
                   if(!updatedField[r][c].isFlaged && !updatedField[r][c].isOpen){
                     openCell(updatedField[r][c])
                     if(updatedField[r][c].hasMine){
