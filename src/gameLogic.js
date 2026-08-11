@@ -1,6 +1,4 @@
-let columnCount = null;
-let rowCount = null;
-let mineCount = null;
+
 let safeCellsLeft = null;
 
 const countColor = {
@@ -15,9 +13,10 @@ const countColor = {
   }
 
 function updateCellMineCount(field){
+  
       const getMinesNearCount = (rowIndex, cellIndex) => {
       let minesNear = 0
-      const [startRow, endRow, startCol, endCol] = getSurroundRange(rowIndex, cellIndex)
+      const [startRow, endRow, startCol, endCol] = getSurroundRange(rowIndex, cellIndex, field.length, field[0].length)
 
       for(let r = startRow; r <= endRow; r++){
         for(let c = startCol; c <= endCol; c++){
@@ -35,7 +34,7 @@ function updateCellMineCount(field){
     ));
 }
   
-  function getSurroundRange(rowIndex, cellIndex){
+  function getSurroundRange(rowIndex, cellIndex, rowCount, columnCount){
       const startRow = rowIndex > 0 ? rowIndex-1:rowIndex
       const endRow = rowIndex < rowCount-1 ? rowIndex+1:rowIndex
       const startCol = cellIndex > 0 ? cellIndex-1:cellIndex
@@ -43,15 +42,17 @@ function updateCellMineCount(field){
 
       return [startRow, endRow, startCol, endCol];
   }
+/*   export function generateMinefield(field, safeRow=null, safeCell=null){
+    const rowCount = field.length() + 1;
+    const columnCount = field[0].length + 1;
+    const mineCount = Math.round(rowCount * columnCount * mineCount);
+    let safeCellsLeft = (rows * columns) - mines */
+export function generateMinefield(dificulty, safeRow=null, safeCell=null){
+    
+    safeCellsLeft = (dificulty.rows * dificulty.columns) - dificulty.mines
 
-export function generateMinefield(rows, columns, mines){
-    rowCount = rows;
-    columnCount = columns;
-    mineCount = mines;
-    safeCellsLeft = (rows * columns) - mines
-
-    const emptyCellCount = (rows * columns) - mines
-    const mineCells = Array.from({ length: mines }, () => ({
+    const emptyCellCount = (dificulty.rows * dificulty.columns) - dificulty.mines
+    const mineCells = Array.from({ length: dificulty.mines }, () => ({
       isOpen: false,
       isFlaged: false,
       hasMine: true,
@@ -62,10 +63,16 @@ export function generateMinefield(rows, columns, mines){
       hasMine: false,
     }));
     let allCells = mineCells.concat(emptyCells).sort(() => Math.random() - .5);
-
     let field = []
-    for(let r = 0; r < rows; r++){
-      field[r] = allCells.splice(0, columns);
+    for(let r = 0; r < dificulty.rows; r++){
+      field[r] = allCells.splice(0, dificulty.columns);
+
+    }
+    
+    if(safeRow && safeCell){
+      while(field[safeRow][safeCell].hasMine){
+        field.sort(() => Math.random() - .5);
+      }
     }
 
     field = updateCellMineCount(field)
@@ -78,7 +85,7 @@ export function generateMinefield(rows, columns, mines){
         const cellsToExplore = [{'r':rowIndex, 'c':cellIndex}]
       
         const expandFromZero = (rowIndex, cellIndex) => {
-          const [startRow, endRow, startCol, endCol] = getSurroundRange(rowIndex, cellIndex)      
+          const [startRow, endRow, startCol, endCol] = getSurroundRange(rowIndex, cellIndex, field.length, field[0].length)      
           for(let r = startRow; r <= endRow; r++){
             for(let c = startCol; c <= endCol; c++){
                 if(!field[r][c].hasMine && !field[r][c].isOpen && !field[r][c].isFlaged){
@@ -107,8 +114,14 @@ export function openCell(cell){
       }
   }
 
-export function leftClick(field, rowIndex, cellIndex){
+export function leftClick(field, dificulty ,rowIndex, cellIndex){
+  console.log("left click fired")
         let updatedField = field.map(r => r.map(c => ({...c})))
+        const rowCount = field.length;
+        const columnCount = field[0].length
+        if(safeCellsLeft === (rowCount * columnCount) - dificulty.mines){
+          updatedField = generateMinefield(dificulty, rowIndex, cellIndex)
+        }
         let cellClicked = updatedField[rowIndex][cellIndex];
         if(!cellClicked.isFlaged && !cellClicked.isOpen){
           openCell(cellClicked)
@@ -129,7 +142,7 @@ export function leftClick(field, rowIndex, cellIndex){
 export function chording(field,r,c){
       let updatedField = field.map(r => r.map(c => ({...c})))
       let cellClicked = updatedField[r][c]
-      const [startRow, endRow, startCol, endCol] = getSurroundRange(r,c)
+      const [startRow, endRow, startCol, endCol] = getSurroundRange(r,c,field.length, field[0].length)
       let flagCount = 0
       let mineHit = false;
       for(let r = startRow; r <= endRow; r++){

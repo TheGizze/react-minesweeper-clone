@@ -5,16 +5,20 @@ import SegmentedDisplay from './modules/display/SegmentedDisplay.jsx'
 import GameButton from './modules/gameButton/GameButton.jsx'
 import { generateMinefield, openCell, toggleFlag, openAllMines, flagRemaingMines, chording, leftClick} from './gameLogic.js'
 
-const mines = 45
-const rows = 16
-const columns = 16
-const newfield = generateMinefield(rows, columns, mines)
+
+const beginner = {"rows": 9, "columns": 9, "mines": 10}
+const intermediate = {"rows": 16, "columns": 16, "mines": 40}
+const expert = {"rows": 30, "columns": 16, "mines": 99}
+const dificultyLevels = {"beginner": beginner, "intermediate": intermediate, "expert": expert}
+
 function App() {
 
+  const [dificulty, setDificulty] = useState('expert')
   const [score, setScore] = useState(0);
   const [gameState, setGameState] = useState('paused')
-  const [field, setField] = useState(newfield);
-  const [flagsLeft, setFlagsLeft] = useState(mines)
+  const [field, setField] = useState(() => generateMinefield(dificultyLevels[dificulty]));
+  const [flagsLeft, setFlagsLeft] = useState(dificultyLevels[dificulty].mines)
+  
 
 
   useLayoutEffect(() => {
@@ -36,9 +40,11 @@ function App() {
     }
   }, [gameState]);
 
+
+
   function handleLeftClick(r, c){
-          if(gameState === "playing" || gameState === "paused"){
-        const result = leftClick(field, r, c)
+      if(gameState === "playing" || gameState === "paused"){
+        const result = leftClick(field,dificultyLevels[dificulty], r, c)
           setField(result.field);
           if(result.status !== gameState){
             setGameState(result.status)
@@ -73,8 +79,8 @@ function App() {
   function resetGame(){
     setScore(0);
     setGameState("paused");
-    setFlagsLeft(mines)
-    setField(generateMinefield(rows, columns, mines));
+    setFlagsLeft(dificultyLevels[dificulty].mines)
+    setField(generateMinefield(dificultyLevels[dificulty]));
   }
 
   return(
