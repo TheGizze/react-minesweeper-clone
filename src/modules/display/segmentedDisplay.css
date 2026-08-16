@@ -6,8 +6,8 @@
 }
 .digit{
  display: flex;
- width:2rem;
- height:4rem;
+ width:1.5rem;
+ height:3rem;
  position: relative;
  border: 3px solid black;
  background-color: black;

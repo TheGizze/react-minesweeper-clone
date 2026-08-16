@@ -8,12 +8,12 @@ import { generateMinefield, openCell, toggleFlag, openAllMines, flagRemaingMines
 
 const beginner = {"rows": 9, "columns": 9, "mines": 10}
 const intermediate = {"rows": 16, "columns": 16, "mines": 40}
-const expert = {"rows": 30, "columns": 16, "mines": 99}
+const expert = {"rows": 16, "columns": 30, "mines": 99}
 const dificultyLevels = {"beginner": beginner, "intermediate": intermediate, "expert": expert}
 
 function App() {
 
-  const [dificulty, setDificulty] = useState('expert')
+  const [dificulty, setDificulty] = useState('intermediate')
   const [score, setScore] = useState(0);
   const [gameState, setGameState] = useState('paused')
   const [field, setField] = useState(() => generateMinefield(dificultyLevels[dificulty]));
