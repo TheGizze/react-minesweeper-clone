@@ -1,10 +1,15 @@
+* {
+  -webkit-user-select: none; /* Safari */
+  -ms-user-select: none; /* IE 10 and IE 11 */
+  user-select: none; /* Standard syntax */
+}
 .game{
   width: fit-content;
-  padding: 0.8%;
+  padding: 0.4rem;
   height: fit-content;
   background-color: darkgray;
   position: relative;
-  margin: 10px auto;
+  margin: auto;
 }
 
 .game::before{
@@ -19,7 +24,6 @@
 }
 .game::after{
   content: "";
-
   background: lightgrey;
   position: absolute;
   top: 0.5rem;
@@ -42,6 +46,9 @@
   z-index: 2;
   left: 0;
   top: 0;
+  margin-top: 0.5rem;
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
 }
 
 .controls::before{
@@ -72,7 +79,7 @@
 }
 
 .fieldwrapper{
-  margin: 0.7rem auto 0;
+  margin: 0.7rem 0.5rem 0.5rem;
   padding: 0.3rem;
   position: relative;
   width: fit-content;
@@ -102,4 +109,61 @@
   top: 2%;
   left: 2%;
   z-index: -1;
+}
+
+.window{
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.main-menu {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  list-style: none;
+  height: 1rem;
+  width: 100%;
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+  background-color: lightgray;
+  position: relative;
+  z-index: 3;
+}
+
+.menuItem {
+  position: relative;
+  overflow: visible;
+}
+
+.main-menu li label {
+  width: fit-content;
+  position: relative;
+  padding: 0.3rem;
+  cursor: pointer;
+}
+
+#game-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+
+  /* Don't let the dropdown affect the menu's layout */
+  margin: 0;
+  padding: 0.5rem;
+
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: none;
+  background-color: lightgray;
+  white-space: nowrap;
+}
+
+#toggle-game:checked ~ li #game-menu {
+  display: flex;
+}
+
+.main-menu-dropdown li {
+  cursor: pointer;
 }
