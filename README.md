@@ -1,16 +1,21 @@
-# React + Vite
+# React Minesweepper
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Recreation of the original minesweepper with react.
 
-Currently, two official plugins are available:
+Right click to flag
+left click to open cell
+double click for chording
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+run in development
+npm run dev -- --host
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Todo:
+Add score board (local memory) and restart option to Game menu
+Add Custom game option to Game Menu
+Add F2 macro for quick restart.
+Add content for Help Option in the menu
+Adjust styling of the dropdown menus to resembel more windows style
+Add the supprised faced effect when chording.
+Switch chording from double click to both mouse buttons must be pressed, chording on release 
+Add pressdown effect to all closed cells when holdind down chording  
+Add Mobile mode as an extra option under game menu that adds flag button next to smiley face to enable flaging mode for touch screen
